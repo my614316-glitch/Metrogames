@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Games | ميترو كيمز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        metro: {
+                            bg: '#040a14',
+                            card: '#081326',
+                            accent: '#0ea5e9',
+                            blue: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #030712;
+            color: #f8fafc;
+            background-image:
+                linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .neon-glow {
+            box-shadow: 0 0 24px rgba(14, 165, 233, 0.35);
+        }
+        .floating-menu-btn {
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
+        }
+        .whatsapp-glow {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="pb-28 selection:bg-sky-500 selection:text-white">
+
+    <!-- الشريط العلوي -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-[#030712]/85 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2 font-black tracking-wide text-xl">
+                <span class="text-sky-400">E-</span><span class="text-white">METRO</span>
+                <span class="text-[10px] font-bold text-slate-400 mt-1">GAMES</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 border border-white/10 text-slate-400">محلي</span>
+                <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-sky-400/50 transition" title="السلة">
+                    <span class="text-base">🛒</span>
+                    <span id="cartBadgeHeader" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-sky-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button onclick="toggleDrawer(true)" class="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-sky-400/50 transition" aria-label="القائمة">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية (Drawer) -->
+    <div id="drawerOverlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <aside class="absolute top-0 right-0 bottom-0 w-72 max-w-[82vw] bg-[#060f1e] border-l border-sky-500/20 p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                    <div class="font-black text-lg text-sky-400">Metro Games</div>
+                    <button onclick="toggleDrawer(false)" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xl flex items-center justify-center">×</button>
+                </div>
+                <nav class="mt-6 space-y-2 text-center font-bold">
+                    <a href="#home" onclick="toggleDrawer(false)" class="block py-2.5 rounded-xl hover:bg-sky-500/10 hover:text-sky-400 transition">الرئيسية</a>
+                    <a href="#about" onclick="toggleDrawer(false)" class="block py-2.5 rounded-xl hover:bg-sky-500/10 hover:text-sky-400 transition">من نحن</a>
+                    <a href="#services" onclick="toggleDrawer(false)" class="block py-2.5 rounded-xl hover:bg-sky-500/10 hover:text-sky-400 transition">خدماتنا والحجز</a>
+                    <a href="#menu" onclick="toggleDrawer(false)" class="block py-2.5 rounded-xl bg-sky-500/10 text-sky-400 transition">🍔 المنيو</a>
+                    <a href="#location" onclick="toggleDrawer(false)" class="block py-2.5 rounded-xl hover:bg-sky-500/10 hover:text-sky-400 transition">الموقع والتواصل</a>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-white/10">
+                <button onclick="toggleDrawer(false); openAdminModal();" class="w-full py-3 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 hover:bg-sky-500 hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <span>🔒</span>
+                    <span>لوحة الكاشير والإعدادات</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl mx-auto px-4 pt-24 space-y-20">
+
+        <!-- 1. الرئيسية (Hero) -->
+        <section id="home" class="text-center pt-10 pb-8">
+            <div class="inline-flex items-center justify-center gap-1.5 mb-6 px-5 py-2.5 rounded-2xl bg-[#071122] border border-sky-500/30 neon-glow">
+                <span class="text-3xl sm:text-4xl font-black text-sky-400 tracking-tighter">E</span>
+                <span class="text-3xl sm:text-4xl font-black text-white tracking-wide">METRO</span>
+                <span class="text-xs font-bold text-sky-300 mt-2">GAMES</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-black leading-tight mb-4">
+                من بغداد <span class="block text-transparent bg-clip-text bg-gradient-to-l from-sky-400 to-blue-500">للعالم</span>
+            </h1>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#071122] border border-white/10 mb-6">
+                <span class="text-sm text-slate-300 font-semibold">مو بس لعب...</span>
+                <span class="px-4 py-1 rounded-full bg-sky-500/15 border border-sky-400/50 text-sky-300 text-sm font-extrabold">أسلوب حياة</span>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#071122] border border-white/10 text-xs font-bold text-slate-300">أحدث الألعاب</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#071122] border border-white/10 text-xs font-bold text-slate-300">أجواء احترافية</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#071122] border border-white/10 text-xs font-bold text-slate-300">سناكات</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#071122] border border-white/10 text-xs font-bold text-slate-300">مشروبات</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
+                <a href="#services" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white font-extrabold text-sm neon-glow transition">
+                    ابدأ رحلتك واحجز الآن
+                </a>
+                <a href="#location" class="flex-1 py-3.5 px-6 rounded-2xl bg-transparent border border-sky-400/50 text-sky-300 hover:bg-sky-500/10 font-extrabold text-sm transition">
+                    موقعنا
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. من نحن -->
+        <section id="about" class="scroll-mt-24 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-4 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-400 text-xs font-bold">من نحن</span>
+                <h2 class="text-3xl font-black">مرحباً في <span class="text-sky-400">Metro Games</span></h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">الوجهة الأولى للألعاب الاحترافية في بغداد — حيث تلتقي التكنولوجيا بالشغف.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/20 text-center space-y-2">
+                    <div class="text-3xl mb-1">⚡</div>
+                    <h3 class="text-lg font-extrabold text-sky-400">أجهزة فائقة السرعة</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">أحدث أجهزة الكمبيوتر بمواصفات عالية، معالجات i9 وكروت RTX لتجربة لعب لا تُضاهى.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/20 text-center space-y-2">
+                    <div class="text-3xl mb-1">🏆</div>
+                    <h3 class="text-lg font-extrabold text-sky-400">أجواء البطولات</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">مكان مجهز للتورنامنت والبطولات المحلية والإقليمية. اثبت نفسك أمام الجميع.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/20 text-center space-y-2">
+                    <div class="text-3xl mb-1">🎧</div>
+                    <h3 class="text-lg font-extrabold text-sky-400">صوت محيطي</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">سماعات احترافية وأنظمة صوت تضعك داخل اللعبة تماماً — الفارق يُسمع.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. خدماتنا والحجز -->
+        <section id="services" class="scroll-mt-24 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-4 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-400 text-xs font-bold">خدماتنا</span>
+                <h2 class="text-3xl font-black">كل شي تحتاجه <span class="text-sky-400">بمكان واحد</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- ألعاب PC -->
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/25 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">🎮</div>
+                        <h3 class="text-xl font-black text-white">ألعاب PC</h3>
+                        <p class="text-sm text-slate-400">أكثر من 100 لعبة على أجهزة عالية المواصفات مع إنترنت فائق السرعة.</p>
+                        <ul class="text-xs font-bold text-sky-400 space-y-1">
+                            <li>• FPS &amp; Battle Royale</li>
+                            <li>• MOBA &amp; RTS</li>
+                            <li>• RPG &amp; Adventure</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span id="displayPricePC" class="text-sm font-extrabold text-slate-200">2,500 د.ع / ساعة</span>
+                        <button onclick="openBookingModal('ألعاب PC', 'pc')" class="px-5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-500 hover:text-white font-bold text-sm transition">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PlayStation Zone -->
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/25 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">🕹️</div>
+                        <h3 class="text-xl font-black text-white">PlayStation Zone</h3>
+                        <p class="text-sm text-slate-400">منطقة خاصة لأجهزة PS5 مع أحدث العناوين الحصرية وشاشات 4K.</p>
+                        <ul class="text-xs font-bold text-sky-400 space-y-1">
+                            <li>• PS5 الجديد</li>
+                            <li>• شاشات 4K</li>
+                            <li>• Co-op Mode</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span id="displayPricePS5" class="text-sm font-extrabold text-slate-200">5,000 د.ع / ساعة</span>
+                        <button onclick="openBookingModal('PlayStation Zone (PS5)', 'ps5')" class="px-5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-500 hover:text-white font-bold text-sm transition">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- غرف VIP -->
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/25 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">👑</div>
+                        <h3 class="text-xl font-black text-white">غرف VIP</h3>
+                        <p class="text-sm text-slate-400">تجربة خاصة مع أصدقائك في غرف مغلقة بأجواء مميزة وخصوصية تامة.</p>
+                        <ul class="text-xs font-bold text-sky-400 space-y-1">
+                            <li>• غرف خاصة (1 - 6)</li>
+                            <li>• شاشات ضخمة</li>
+                            <li>• خدمة مخصصة</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span id="displayPriceVIP" class="text-sm font-extrabold text-slate-200">10,000 د.ع / ساعة</span>
+                        <button onclick="openBookingModal('غرفة VIP خاصة', 'vip')" class="px-5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-500 hover:text-white font-bold text-sm transition">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مطبخ وسناكات -->
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/25 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">🍔</div>
+                        <h3 class="text-xl font-black text-white">مطبخ وسناكات</h3>
+                        <p class="text-sm text-slate-400">سناكات شهية ومشروبات باردة وساخنة لتبقى متركزاً في لعبتك.</p>
+                        <ul class="text-xs font-bold text-sky-400 space-y-1">
+                            <li>• برغر &amp; بيتزا</li>
+                            <li>• عصائر طازجة وموكتيلات</li>
+                            <li>• قهوة وطاقة</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span class="text-sm font-extrabold text-slate-200">طلب مباشر لطاولتك</span>
+                        <a href="#menu" class="px-5 py-2.5 rounded-xl bg-sky-500 text-white hover:bg-sky-400 font-bold text-sm transition">
+                            تصفح المنيو
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الطاولات (21 طاولة) -->
+                <div class="p-6 rounded-3xl bg-metro-card border border-sky-500/25 flex flex-col justify-between space-y-5 md:col-span-2">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">🪑</div>
+                        <h3 class="text-xl font-black text-white">الطاولات والجلسات (21 طاولة)</h3>
+                        <p class="text-sm text-slate-400">اختر طاولتك المفضلة من بين 21 طاولة مجهزة للألعاب الجماعية والجلسات مع خريطة بصرية للمتاح والمشغول.</p>
+                        <ul class="text-xs font-bold text-sky-400 flex flex-wrap gap-x-6 gap-y-1">
+                            <li>• 21 طاولة مرقّمة (1 - 21)</li>
+                            <li>• حجز مسبق باليوم والوقت</li>
+                            <li>• مجانية للزبائن</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span id="displayPriceTable" class="text-sm font-extrabold text-emerald-400">مجاناً</span>
+                        <button onclick="openBookingModal('حجز طاولة (1 - 21)', 'table')" class="px-5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-500 hover:text-white font-bold text-sm transition">
+                            احجز طاولة الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. المنيو -->
+        <section id="menu" class="scroll-mt-24 space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-4 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-400 text-xs font-bold">المنيو</span>
+                <h2 class="text-3xl font-black">مطبخ وكافيتريا <span class="text-sky-400">Metro</span></h2>
+                <p class="text-slate-400 text-sm">اطلب وجبتك أو مشروبك وأضفه للسلة لإرساله مباشرة للكاشير.</p>
+            </div>
+
+            <!-- فلاتر المنيو -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 justify-center">
+                <button onclick="filterMenu('الكل')" class="menu-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-sky-500 text-white transition" data-cat="الكل">الكل</button>
+                <button onclick="filterMenu('برغر وسناك')" class="menu-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-metro-card border border-white/10 text-slate-300 transition" data-cat="برغر وسناك">برغر وسناك</button>
+                <button onclick="filterMenu('موكتيلات وعصائر')" class="menu-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-metro-card border border-white/10 text-slate-300 transition" data-cat="موكتيلات وعصائر">موكتيلات وعصائر</button>
+                <button onclick="filterMenu('قهوة وطاقة')" class="menu-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-metro-card border border-white/10 text-slate-300 transition" data-cat="قهوة وطاقة">قهوة وطاقة</button>
+                <button onclick="filterMenu('أراكيل وتوصيل')" class="menu-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-metro-card border border-white/10 text-slate-300 transition" data-cat="أراكيل وتوصيل">💨 أراكيل وتوصيل</button>
+            </div>
+
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 5. الموقع والتواصل -->
+        <section id="location" class="scroll-mt-24">
+            <div class="p-6 sm:p-8 rounded-3xl bg-metro-card border border-sky-500/25 text-center space-y-4">
+                <span class="inline-block px-4 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-400 text-xs font-bold">الموقع والتواصل</span>
+                <h2 class="text-2xl sm:text-3xl font-black">زورونا في <span class="text-sky-400">بغداد</span></h2>
+                <p id="displayAddress" class="text-sm text-slate-300">بغداد — الحرية، شارع المشجر / أوقات العمل: يومياً 24 ساعة</p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="sendWhatsAppDirect('مرحباً Metro Games، أريد الاستفسار عن الحجز والموقع.')" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm transition whatsapp-glow">
+                        💬 تواصل عبر واتساب
+                    </button>
+                    <button onclick="openAdminModal()" class="px-6 py-3 rounded-2xl bg-white/5 border border-white/15 hover:border-sky-400/50 text-slate-200 font-bold text-sm transition">
+                        🔒 إدارة الكاشير والأسعار
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- زر واتساب العائم -->
+    <button onclick="sendWhatsAppDirect('مرحباً Metro Games، أريد الحجز أو الاستفسار.')" class="fixed bottom-24 left-4 z-30 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 whatsapp-glow transition">
+        <span>حجز واستفسار</span>
+        <span class="text-base">💬</span>
+    </button>
+
+    <!-- زر الصعود للأعلى -->
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-4 z-30 w-10 h-10 rounded-full bg-sky-600/90 hover:bg-sky-500 text-white font-bold flex items-center justify-center shadow-lg transition" aria-label="الأعلى">
+        ↑
+    </button>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#040a14]/95 backdrop-blur-md border-t border-white/10">
+        <div class="max-w-lg mx-auto h-16 px-2 grid grid-cols-5 items-center text-[11px] font-bold text-slate-400">
+            <a href="#home" class="flex flex-col items-center gap-0.5 hover:text-sky-400 transition">
+                <span class="text-lg">🏠</span>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#services" class="flex flex-col items-center gap-0.5 text-sky-400">
+                <span class="text-lg">🎮</span>
+                <span>خدماتنا</span>
+            </a>
+            <div class="flex flex-col items-center -mt-7">
+                <a href="#menu" class="w-14 h-14 rounded-full bg-gradient-to-b from-sky-400 to-blue-600 border-4 border-[#040a14] flex items-center justify-center text-2xl floating-menu-btn">
+                    🍔
+                </a>
+                <span class="text-white mt-0.5">المنيو</span>
+            </div>
+            <button onclick="openCartModal()" class="flex flex-col items-center gap-0.5 hover:text-sky-400 transition relative">
+                <span class="text-lg">🛒</span>
+                <span>السلة (<span id="cartBadgeBottom">0</span>)</span>
+            </button>
+            <a href="#location" class="flex flex-col items-center gap-0.5 hover:text-sky-400 transition">
+                <span class="text-lg">📍</span>
+                <span>الموقع</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- نافذة الحجز -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeBookingModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-lg rounded-3xl bg-[#071122] border border-sky-500/30 p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-lg font-black text-white">تأكيد الحجز: <span id="bookingServiceTitle" class="text-sky-400"></span></h3>
+                <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white text-2xl leading-none">×</button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">اسم الزبون</label>
+                    <input id="bookingName" type="text" placeholder="مثال: علي حسين" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف</label>
+                        <input id="bookingPhone" type="tel" placeholder="0770..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">عدد الأجهزة / الأشخاص</label>
+                        <input id="bookingCount" type="number" min="1" max="20" value="1" oninput="updateBookingTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">تاريخ الحجز المسبق</label>
+                        <input id="bookingDate" type="date" onchange="refreshSlotAvailability()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">وقت الوصول</label>
+                        <input id="bookingTime" type="time" value="20:00" onchange="refreshSlotAvailability()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">عدد الساعات</label>
+                    <input id="bookingHours" type="number" min="1" max="12" value="2" oninput="updateBookingTotal(); refreshSlotAvailability();" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <!-- اختيار الطاولة (1 إلى 21) مع شبكة بصرية -->
+                <div id="bookingTableWrapper" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-[#040a14]/80 border border-white/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="text-xs font-bold text-slate-300">خريطة الطاولات (1 إلى 21)</label>
+                        <div class="flex items-center gap-3 text-[11px] font-bold">
+                            <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/80 inline-block"></span>متاحة</span>
+                            <span class="flex items-center gap-1 text-rose-400"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/80 inline-block"></span>مشغولة</span>
+                            <span class="flex items-center gap-1 text-sky-400"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>محددة</span>
+                        </div>
+                    </div>
+                    <div id="tablesVisualGrid" class="grid grid-cols-7 gap-1.5 p-1"></div>
+                    <select id="bookingTableNumber" onchange="refreshSlotAvailability()" class="w-full px-3.5 py-2 rounded-xl bg-[#071122] border border-white/15 text-white text-xs focus:border-sky-400 focus:outline-none"></select>
+                    <p id="tableAvailabilityNotice" class="text-xs font-bold"></p>
+                </div>
+
+                <!-- اختيار غرفة VIP مع إظهار المشغول -->
+                <div id="bookingVipWrapper" class="hidden space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-300">اختر غرفة VIP</label>
+                    <select id="bookingVipRoom" onchange="refreshSlotAvailability()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                        <option value="1">غرفة VIP 1</option>
+                        <option value="2">غرفة VIP 2</option>
+                        <option value="3">غرفة VIP 3</option>
+                        <option value="4">غرفة VIP 4</option>
+                        <option value="5">غرفة VIP 5</option>
+                        <option value="6">غرفة VIP 6</option>
+                    </select>
+                    <p id="vipAvailabilityNotice" class="text-xs font-bold"></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">ملاحظات إضافية (اختياري)</label>
+                    <input id="bookingNotes" type="text" placeholder="مثال: أجهزة متجاورة، يدات إضافية..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-300">الإجمالي التقديري:</span>
+                    <span id="bookingTotal" class="text-lg font-black text-sky-400">0 د.ع</span>
+                </div>
+            </div>
+            <button id="confirmBookingBtn" onclick="confirmBooking()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm transition whatsapp-glow">
+                تأكيد الحجز وإرسال عبر واتساب
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة السلة -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeCartModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-md max-h-[85vh] rounded-3xl bg-[#071122] border border-sky-500/30 flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 flex items-center justify-between border-b border-white/10">
+                <h3 class="text-lg font-black text-white">🛒 سلة الطلبات</h3>
+                <button onclick="closeCartModal()" class="text-slate-400 hover:text-white text-2xl leading-none">×</button>
+            </div>
+            <div id="cartItemsList" class="p-5 space-y-3 overflow-y-auto flex-1"></div>
+            <div class="p-5 border-t border-white/10 space-y-3 bg-[#050c19]">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="orderTypeInsideBtn" onclick="setOrderType('inside')" class="py-2 rounded-xl text-xs font-bold bg-sky-500 text-white transition">داخل الصالة</button>
+                    <button type="button" id="orderTypeDeliveryBtn" onclick="setOrderType('delivery')" class="py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-slate-300 transition">🛵 توصيل خارجي</button>
+                </div>
+                <input id="orderTableInput" type="text" placeholder="رقم الجهاز أو الطاولة (مثال: PC 12 أو طاولة 5)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                <div id="deliveryFields" class="hidden space-y-2">
+                    <input id="orderAddressInput" type="text" placeholder="عنوان التوصيل (المنطقة / الشارع / أقرب نقطة دالة)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                    <input id="orderPhoneInput" type="tel" placeholder="رقم الهاتف للتوصيل (0770...)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+                <div class="flex items-center justify-between text-sm font-extrabold">
+                    <span class="text-slate-300">المجموع:</span>
+                    <span id="cartTotalPrice" class="text-sky-400 text-lg">0 د.ع</span>
+                </div>
+                <button onclick="submitCartOrder()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm transition">
+                    إرسال الأوردر إلى واتساب الكاشير
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة رمز الدخول للكاشير -->
+    <div id="adminPinModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeAdminPinModal()" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-sm rounded-3xl bg-[#071122] border border-sky-500/35 p-6 space-y-4 shadow-2xl text-center">
+            <div class="text-3xl">🔒</div>
+            <h3 class="text-lg font-black text-white">دخول لوحة الكاشير</h3>
+            <p class="text-xs text-slate-400">أدخل رمز الإدارة لتعديل الأسعار والرقم ومتابعة الحجوزات.</p>
+            <input id="adminPinInput" type="password" inputmode="numeric" placeholder="رمز الدخول (PIN)" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-4 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-center text-sm tracking-widest focus:border-sky-400 focus:outline-none">
+            <div class="flex gap-2">
+                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm transition">دخول</button>
+                <button onclick="closeAdminPinModal()" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-bold text-sm transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة الكاشير والإعدادات -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-2xl max-h-[90vh] rounded-3xl bg-[#071122] border border-sky-500/35 flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 flex items-center justify-between border-b border-white/10">
+                <h3 class="text-lg font-black text-sky-400">⚙️ لوحة الكاشير والإعدادات</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="lockAdminSession()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">قفل</button>
+                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-2xl leading-none">×</button>
+                </div>
+            </div>
+
+            <!-- تبويبات الإدارة -->
+            <div class="px-5 pt-4 flex gap-2 border-b border-white/10 pb-3">
+                <button onclick="switchAdminTab('bookings')" id="tabBtnBookings" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white transition">الحجوزات</button>
+                <button onclick="switchAdminTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 transition">الأوردرات</button>
+                <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 transition">الإعدادات والأسعار</button>
+            </div>
+
+            <!-- تبويب الحجوزات -->
+            <div id="adminBookingsContent" class="p-5 space-y-3 overflow-y-auto flex-1"></div>
+
+            <!-- تبويب الأوردرات -->
+            <div id="adminOrdersContent" class="hidden p-5 space-y-3 overflow-y-auto flex-1"></div>
+
+            <!-- تبويب الإعدادات -->
+            <div id="adminSettingsContent" class="hidden p-5 space-y-4 overflow-y-auto flex-1">
+                <div class="p-4 rounded-2xl bg-metro-card border border-sky-500/25 space-y-2">
+                    <label class="block text-sm font-bold text-white">رقم واتساب الكاشير (بدون علامة +)</label>
+                    <p class="text-xs text-slate-400">مثال للعراق: 9647754823028</p>
+                    <input id="settingWhatsappInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-metro-card border border-sky-500/25 space-y-3">
+                    <h4 class="text-sm font-bold text-sky-400">أسعار الحجوزات (د.ع / ساعة)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">ألعاب PC</label>
+                            <input id="pricePCInput" type="number" min="500" step="500" class="w-full px-3 py-2 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">PlayStation (PS5)</label>
+                            <input id="pricePS5Input" type="number" min="500" step="500" class="w-full px-3 py-2 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">غرف VIP</label>
+                            <input id="priceVIPInput" type="number" min="500" step="500" class="w-full px-3 py-2 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">الطاولات (1-21) — 0 = مجاناً</label>
+                            <input id="priceTableInput" type="number" min="0" step="500" class="w-full px-3 py-2 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-metro-card border border-sky-500/25 space-y-2">
+                    <label class="block text-sm font-bold text-white">العنوان وأوقات العمل</label>
+                    <input id="settingAddressInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-metro-card border border-sky-500/25 space-y-2">
+                    <label class="block text-sm font-bold text-white">تغيير رمز دخول الكاشير (PIN)</label>
+                    <input id="settingPinInput" type="password" inputmode="numeric" placeholder="اتركه فارغاً للإبقاء على الرمز الحالي" class="w-full px-3.5 py-2.5 rounded-xl bg-[#040a14] border border-white/15 text-white text-sm focus:border-sky-400 focus:outline-none">
+                </div>
+
+                <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">
+                    حفظ الإعدادات والأسعار
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار (Toast) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-sky-500 text-white font-bold text-xs shadow-xl"></div>
+
+    <script>
+        // ==================== البيانات الأساسية ====================
+        const TOTAL_TABLES = 21;
+        const DEFAULT_ADDRESS = 'بغداد — الحرية، شارع المشجر / أوقات العمل: يومياً 24 ساعة';
+        const DEFAULT_MENU = [
+            { id: 1, name: 'برغر ميترو دبل', cat: 'برغر وسناك', price: 6500, emoji: '🍔', desc: 'لحم طازج مع جبنة شيدر وصوص خاص' },
+            { id: 2, name: 'بيتزا بيبروني', cat: 'برغر وسناك', price: 8000, emoji: '🍕', desc: 'عجينة مقرمشة مع موزاريلا وبيبروني' },
+            { id: 3, name: 'كرسبي فرايز', cat: 'برغر وسناك', price: 3500, emoji: '🍟', desc: 'بطاطا مقرمشة مع صوص الجبن والهالبينو' },
+            { id: 4, name: 'موكتيل بلو لاجون', cat: 'موكتيلات وعصائر', price: 3000, emoji: '🍹', desc: 'ليمون، نعناع، وسيرب أزرق منعش' },
+            { id: 5, name: 'موخيتو فراولة', cat: 'موكتيلات وعصائر', price: 3500, emoji: '🍓', desc: 'فراولة طازجة مع سفن أب ونعناع' },
+            { id: 6, name: 'سبانش لاتيه بارد', cat: 'قهوة وطاقة', price: 3500, emoji: '🧋', desc: 'إسبريسو مع حليب محلى وثلج' },
+            { id: 7, name: 'ريد بول ميكس', cat: 'قهوة وطاقة', price: 4000, emoji: '⚡', desc: 'ريد بول مع نكهة التوت الأزرق' },
+            { id: 8, name: 'أركيلة تفاحتين', cat: 'أراكيل وتوصيل', price: 8000, emoji: '💨', desc: 'تفاحتين فاخرة جاهزة للتقديم أو التوصيل' },
+            { id: 9, name: 'أركيلة ليمون ونعناع', cat: 'أراكيل وتوصيل', price: 8000, emoji: '🍋', desc: 'نكهة منعشة مع ثلج وخرطوم نظيف' },
+            { id: 10, name: 'أركيلة عنب ونعناع', cat: 'أراكيل وتوصيل', price: 8500, emoji: '🍇', desc: 'خلطة عنب بارد مع نعناع طبيعي' },
+            { id: 11, name: 'أركيلة ميكس ميترو VIP', cat: 'أراكيل وتوصيل', price: 10000, emoji: '✨', desc: 'خلطة خاصة + تبديل رأس فوري أو توصيل سريع' }
+        ];
+
+        let whatsappNumber = localStorage.getItem('metro_whatsapp') || '9647754823028';
+        let storeAddress = localStorage.getItem('metro_address') || DEFAULT_ADDRESS;
+        let servicePrices = JSON.parse(localStorage.getItem('metro_prices')) || { pc: 2500, ps5: 5000, vip: 10000, table: 0 };
+        if (servicePrices.ps5 == null) servicePrices.ps5 = 5000;
+        servicePrices.table = 0;
+        let adminPin = localStorage.getItem('metro_admin_pin') || '2026';
+        let isAdminUnlocked = sessionStorage.getItem('metro_admin_unlocked') === '1';
+
+        let bookings = JSON.parse(localStorage.getItem('metro_bookings_v2')) || [];
+        let orders = JSON.parse(localStorage.getItem('metro_orders_v2')) || [];
+        let cart = [];
+        let orderType = 'inside';
+        let currentBookingService = { name: '', key: 'pc' };
+
+        function formatIQD(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' د.ع';
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function sendWhatsAppDirect(text) {
+            const cleanNumber = String(whatsappNumber || '9647754823028').replace(/\D/g, '');
+            const url = 'https://api.whatsapp.com/send?phone=' + cleanNumber + '&text=' + encodeURIComponent(text);
+            window.location.href = url;
+        }
+
+        // ==================== القائمة الجانبية ====================
+        function toggleDrawer(open) {
+            document.getElementById('drawerOverlay').classList.toggle('hidden', !open);
+        }
+
+        // ==================== تحديث الأسعار والشارات ====================
+        function updateBadges() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const headerBadge = document.getElementById('cartBadgeHeader');
+            const bottomBadge = document.getElementById('cartBadgeBottom');
+            if (headerBadge) {
+                headerBadge.textContent = count;
+                headerBadge.classList.toggle('hidden', count === 0);
+            }
+            if (bottomBadge) {
+                bottomBadge.textContent = count;
+            }
+        }
+
+        function updatePriceDisplays() {
+            document.getElementById('displayPricePC').textContent = formatIQD(servicePrices.pc) + ' / ساعة';
+            document.getElementById('displayPricePS5').textContent = formatIQD(servicePrices.ps5) + ' / ساعة';
+            document.getElementById('displayPriceVIP').textContent = formatIQD(servicePrices.vip) + ' / ساعة';
+            const tablePriceEl = document.getElementById('displayPriceTable');
+            if (tablePriceEl) {
+                tablePriceEl.textContent = servicePrices.table === 0 ? 'مجاناً' : formatIQD(servicePrices.table) + ' / ساعة';
+            }
+            document.getElementById('displayAddress').textContent = storeAddress;
+        }
+
+        function initTableOptions() {
+            const sel = document.getElementById('bookingTableNumber');
+            if (!sel || sel.options.length > 0) return;
+            for (let i = 1; i <= TOTAL_TABLES; i++) {
+                const opt = document.createElement('option');
+                opt.value = String(i);
+                opt.textContent = 'طاولة رقم ' + i;
+                sel.appendChild(opt);
+            }
+        }
+
+        function selectTableFromGrid(tableNum) {
+            const sel = document.getElementById('bookingTableNumber');
+            sel.value = String(tableNum);
+            refreshSlotAvailability();
+        }
+
+        function renderTablesVisualGrid(date, time, hours, selectedValue) {
+            const grid = document.getElementById('tablesVisualGrid');
+            if (!grid) return;
+
+            const buttons = [];
+            for (let i = 1; i <= TOTAL_TABLES; i++) {
+                const numStr = String(i);
+                const busy = isSlotBusy('table', numStr, date, time, hours);
+                const isSelected = numStr === String(selectedValue) && !busy;
+
+                let cls = 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/35';
+                if (busy) {
+                    cls = 'bg-rose-500/25 border-rose-500/50 text-rose-300 cursor-not-allowed opacity-80';
+                } else if (isSelected) {
+                    cls = 'bg-sky-500 border-sky-300 text-white shadow-md scale-[1.03]';
+                }
+
+                buttons.push(
+                    `<button type="button" ${busy ? 'disabled' : `onclick="selectTableFromGrid(${i})"`} title="طاولة ${i} — ${busy ? 'مشغولة' : 'متاحة'}" class="h-9 rounded-lg border text-xs font-black transition ${cls}">${i}</button>`
+                );
+            }
+            grid.innerHTML = buttons.join('');
+        }
+
+        // ==================== فحص الأماكن المشغولة ====================
+        function toMinutes(timeStr) {
+            const parts = String(timeStr || '00:00').split(':');
+            return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+        }
+
+        function isSlotBusy(resourceType, resourceId, date, time, hours) {
+            if (!date || !time) return false;
+            const startA = toMinutes(time);
+            const endA = startA + Math.max(1, parseInt(hours, 10) || 1) * 60;
+
+            return bookings.some(b => {
+                if (b.status === 'ملغي') return false;
+                if (b.date !== date) return false;
+                if (resourceType === 'table' && String(b.tableNumber) !== String(resourceId)) return false;
+                if (resourceType === 'vip' && String(b.vipRoom) !== String(resourceId)) return false;
+                if (resourceType !== 'table' && resourceType !== 'vip') return false;
+
+                const startB = toMinutes(b.time);
+                const endB = startB + Math.max(1, parseInt(b.hours, 10) || 1) * 60;
+                return startA < endB && endA > startB;
+            });
+        }
+
+        function refreshSlotAvailability() {
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const hours = Math.max(1, parseInt(document.getElementById('bookingHours').value, 10) || 1);
+            const btn = document.getElementById('confirmBookingBtn');
+            let isCurrentBusy = false;
+
+            if (currentBookingService.key === 'table') {
+                const sel = document.getElementById('bookingTableNumber');
+                const notice = document.getElementById('tableAvailabilityNotice');
+                const busyList = [];
+                Array.from(sel.options).forEach(opt => {
+                    const busy = isSlotBusy('table', opt.value, date, time, hours);
+                    opt.disabled = busy;
+                    opt.textContent = `طاولة رقم ${opt.value}` + (busy ? ' — مشغولة بهذا التوقيت' : ' — متاحة');
+                    if (busy) busyList.push(opt.value);
+                });
+
+                if (isSlotBusy('table', sel.value, date, time, hours)) {
+                    const firstFree = Array.from(sel.options).find(opt => !opt.disabled);
+                    if (firstFree) sel.value = firstFree.value;
+                }
+
+                renderTablesVisualGrid(date, time, hours, sel.value);
+                isCurrentBusy = isSlotBusy('table', sel.value, date, time, hours);
+                if (isCurrentBusy) {
+                    notice.className = 'text-xs font-bold text-rose-400';
+                    notice.textContent = '⛔ جميع الطاولات مشغولة في هذا التوقيت.';
+                } else {
+                    notice.className = 'text-xs font-bold text-emerald-400';
+                    notice.textContent = busyList.length
+                        ? `✅ الطاولة ${sel.value} متاحة (المشغولة: ${busyList.slice(0, 8).join('، ')}${busyList.length > 8 ? '...' : ''})`
+                        : `✅ الطاولة ${sel.value} متاحة — جميع الطاولات (1-21) متاحة`;
+                }
+            } else if (currentBookingService.key === 'vip') {
+                const sel = document.getElementById('bookingVipRoom');
+                const notice = document.getElementById('vipAvailabilityNotice');
+                const busyList = [];
+                Array.from(sel.options).forEach(opt => {
+                    const busy = isSlotBusy('vip', opt.value, date, time, hours);
+                    opt.disabled = busy;
+                    opt.textContent = `غرفة VIP ${opt.value}` + (busy ? ' — مشغولة بهذا التوقيت' : ' — متاحة');
+                    if (busy) busyList.push(opt.value);
+                });
+                isCurrentBusy = isSlotBusy('vip', sel.value, date, time, hours);
+                if (isCurrentBusy) {
+                    notice.className = 'text-xs font-bold text-rose-400';
+                    notice.textContent = `⛔ غرفة VIP ${sel.value} مشغولة في هذا التوقيت. اختر غرفة متاحة.`;
+                } else {
+                    notice.className = 'text-xs font-bold text-emerald-400';
+                    notice.textContent = busyList.length
+                        ? `✅ الغرفة متاحة (الغرف المشغولة: VIP ${busyList.join('، ')})`
+                        : '✅ جميع غرف VIP متاحة في هذا التوقيت';
+                }
+            } else {
+                const tableNotice = document.getElementById('tableAvailabilityNotice');
+                const vipNotice = document.getElementById('vipAvailabilityNotice');
+                if (tableNotice) tableNotice.textContent = '';
+                if (vipNotice) vipNotice.textContent = '';
+            }
+
+            btn.disabled = isCurrentBusy;
+            btn.classList.toggle('opacity-50', isCurrentBusy);
+            btn.classList.toggle('cursor-not-allowed', isCurrentBusy);
+        }
+
+        // ==================== المنيو والسلة ====================
+        function renderMenu(cat = 'الكل') {
+            const grid = document.getElementById('menuGrid');
+            const items = cat === 'الكل' ? DEFAULT_MENU : DEFAULT_MENU.filter(i => i.cat === cat);
+            grid.innerHTML = items.map(item => `
+                <div class="p-4 rounded-2xl bg-metro-card border border-white/10 hover:border-sky-500/40 transition flex flex-col justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-white">${item.name}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/5">
+                        <span class="font-black text-sky-400 text-sm">${formatIQD(item.price)}</span>
+                        <button onclick="addToCart(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 hover:bg-sky-500 hover:text-white text-xs font-bold transition">
+                            + إضافة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(cat) {
+            document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = 'menu-filter-btn px-4 py-2 rounded-full text-xs font-bold transition ' +
+                    (active ? 'bg-sky-500 text-white' : 'bg-metro-card border border-white/10 text-slate-300');
+            });
+            renderMenu(cat);
+        }
+
+        function addToCart(id) {
+            const product = DEFAULT_MENU.find(i => i.id === id);
+            if (!product) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+            updateBadges();
+            showToast('تمت إضافة ' + product.name + ' للسلة');
+        }
+
+        function changeCartQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateBadges();
+            renderCart();
+        }
+
+        function openCartModal() {
+            renderCart();
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalPrice');
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p class="text-center text-slate-400 text-sm py-8">السلة فارغة حالياً.</p>';
+                totalEl.textContent = formatIQD(0);
+                return;
+            }
+
+            list.innerHTML = cart.map(item => `
+                <div class="p-3.5 rounded-2xl bg-metro-card border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-2xl shrink-0">${item.emoji}</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-white truncate">${item.name}</div>
+                            <div class="text-xs text-sky-400 font-bold">${formatIQD(item.price * item.qty)}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm">-</button>
+                        <span class="text-sm font-extrabold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-sm">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            totalEl.textContent = formatIQD(total);
+        }
+
+        function setOrderType(type) {
+            orderType = type;
+            const isDelivery = type === 'delivery';
+            document.getElementById('orderTypeInsideBtn').className = 'py-2 rounded-xl text-xs font-bold transition ' +
+                (!isDelivery ? 'bg-sky-500 text-white' : 'bg-white/5 border border-white/10 text-slate-300');
+            document.getElementById('orderTypeDeliveryBtn').className = 'py-2 rounded-xl text-xs font-bold transition ' +
+                (isDelivery ? 'bg-sky-500 text-white' : 'bg-white/5 border border-white/10 text-slate-300');
+            document.getElementById('orderTableInput').classList.toggle('hidden', isDelivery);
+            document.getElementById('deliveryFields').classList.toggle('hidden', !isDelivery);
+        }
+
+        function submitCartOrder() {
+            if (cart.length === 0) { showToast('السلة فارغة!'); return; }
+            const isDelivery = orderType === 'delivery';
+            const table = document.getElementById('orderTableInput').value.trim() || 'غير محدد';
+            const address = document.getElementById('orderAddressInput').value.trim();
+            const phone = document.getElementById('orderPhoneInput').value.trim();
+
+            if (isDelivery && (!address || !phone)) {
+                showToast('يرجى إدخال عنوان التوصيل ورقم الهاتف');
+                return;
+            }
+
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const itemsText = cart.map(i => `• ${i.name} × ${i.qty} (${formatIQD(i.price * i.qty)})`).join('\n');
+            const locationLabel = isDelivery ? `🛵 توصيل: ${address} | ${phone}` : `داخل الصالة: ${table}`;
+
+            orders.unshift({
+                id: Date.now(),
+                table: locationLabel,
+                items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+                total,
+                date: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem('metro_orders_v2', JSON.stringify(orders));
+
+            const header = isDelivery ? '🛵 *طلب توصيل (أراكيل/كافيتريا) - Metro Games*' : '🍔 *طلب كافيتريا/أراكيل جديد - Metro Games*';
+            const details = isDelivery ? `العنوان: ${address}\nالهاتف: ${phone}` : `الجهاز / الطاولة: ${table}`;
+            const msg = `${header}\n${details}\n\n${itemsText}\n\n*الإجمالي:* ${formatIQD(total)}`;
+            cart = [];
+            updateBadges();
+            closeCartModal();
+            showToast('تم حفظ الطلب وفتح واتساب');
+            sendWhatsAppDirect(msg);
+        }
+
+        // ==================== نظام الحجز ====================
+        function openBookingModal(name, key) {
+            currentBookingService = { name, key };
+            document.getElementById('bookingServiceTitle').textContent = name;
+
+            const isTable = key === 'table';
+            const isVip = key === 'vip';
+            document.getElementById('bookingTableWrapper').classList.toggle('hidden', !isTable);
+            document.getElementById('bookingVipWrapper').classList.toggle('hidden', !isVip);
+            if (isTable) initTableOptions();
+
+            const dateInput = document.getElementById('bookingDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                if (!dateInput.value) dateInput.value = today;
+            }
+
+            updateBookingTotal();
+            refreshSlotAvailability();
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+
+        function updateBookingTotal() {
+            const hours = Math.max(1, parseInt(document.getElementById('bookingHours').value) || 1);
+            const count = Math.max(1, parseInt(document.getElementById('bookingCount').value) || 1);
+            const pricePerHour = servicePrices[currentBookingService.key] ?? 2500;
+            const isFreeTable = currentBookingService.key === 'table' && pricePerHour === 0;
+            const multiplier = (currentBookingService.key === 'table' || currentBookingService.key === 'vip') ? 1 : count;
+            const total = isFreeTable ? 0 : hours * multiplier * pricePerHour;
+            document.getElementById('bookingTotal').textContent = isFreeTable ? 'مجاناً' : formatIQD(total);
+        }
+
+        function confirmBooking() {
+            const name = document.getElementById('bookingName').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            const count = Math.max(1, parseInt(document.getElementById('bookingCount').value) || 1);
+            const date = document.getElementById('bookingDate').value || new Date().toISOString().split('T')[0];
+            const hours = Math.max(1, parseInt(document.getElementById('bookingHours').value) || 1);
+            const time = document.getElementById('bookingTime').value || '20:00';
+            const notes = document.getElementById('bookingNotes').value.trim();
+
+            const isTable = currentBookingService.key === 'table';
+            const isVip = currentBookingService.key === 'vip';
+            const tableNumber = isTable ? (document.getElementById('bookingTableNumber').value || '1') : '';
+            const vipRoom = isVip ? (document.getElementById('bookingVipRoom').value || '1') : '';
+
+            if (!name) { showToast('يرجى إدخال اسم الزبون'); return; }
+
+            if (isTable && isSlotBusy('table', tableNumber, date, time, hours)) {
+                showToast(`الطاولة رقم ${tableNumber} مشغولة في هذا التوقيت!`);
+                refreshSlotAvailability();
+                return;
+            }
+            if (isVip && isSlotBusy('vip', vipRoom, date, time, hours)) {
+                showToast(`غرفة VIP ${vipRoom} مشغولة في هذا التوقيت!`);
+                refreshSlotAvailability();
+                return;
+            }
+
+            const pricePerHour = servicePrices[currentBookingService.key] ?? 2500;
+            const isFreeTable = isTable && pricePerHour === 0;
+            const multiplier = (isTable || isVip) ? 1 : count;
+            const total = isFreeTable ? 0 : hours * multiplier * pricePerHour;
+
+            let serviceLabel = currentBookingService.name;
+            if (isTable) serviceLabel = `طاولة رقم ${tableNumber}`;
+            if (isVip) serviceLabel = `غرفة VIP ${vipRoom}`;
+
+            bookings.unshift({
+                id: Date.now(),
+                service: serviceLabel,
+                tableNumber,
+                vipRoom,
+                name,
+                phone: phone || 'بدون رقم',
+                count,
+                date,
+                hours,
+                time,
+                notes,
+                status: 'قيد الانتظار',
+                total
+            });
+            localStorage.setItem('metro_bookings_v2', JSON.stringify(bookings));
+            closeBookingModal();
+            showToast('تم تسجيل الحجز المسبق بنجاح');
+
+            const notesLine = notes ? `\nملاحظات: ${notes}` : '';
+            const placeLine = isTable ? `\nرقم الطاولة: ${tableNumber}` : (isVip ? `\nالغرفة: VIP ${vipRoom}` : '');
+            const totalText = isFreeTable ? 'مجاناً' : formatIQD(total);
+            const msg = `📅 *حجز مسبق جديد - Metro Games*\nالقسم: ${currentBookingService.name}${placeLine}\nالاسم: ${name}\nالهاتف: ${phone || 'غير محدد'}\nالتاريخ: ${date}\nالوقت: ${time}\nالمدة: ${hours} ساعة${notesLine}\n*الإجمالي التقديري:* ${totalText}`;
+            sendWhatsAppDirect(msg);
+        }
+
+        // ==================== حماية لوحة الكاشير والإعدادات ====================
+        function openAdminModal() {
+            if (!isAdminUnlocked) {
+                document.getElementById('adminPinInput').value = '';
+                document.getElementById('adminPinModal').classList.remove('hidden');
+                return;
+            }
+            showAdminPanel();
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('adminPinModal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const entered = document.getElementById('adminPinInput').value.trim();
+            if (entered === adminPin) {
+                isAdminUnlocked = true;
+                sessionStorage.setItem('metro_admin_unlocked', '1');
+                closeAdminPinModal();
+                showAdminPanel();
+                showToast('تم فتح لوحة الكاشير');
+            } else {
+                showToast('رمز الدخول غير صحيح');
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminUnlocked = false;
+            sessionStorage.removeItem('metro_admin_unlocked');
+            closeAdminModal();
+            showToast('تم قفل لوحة الكاشير');
+        }
+
+        function showAdminPanel() {
+            document.getElementById('settingWhatsappInput').value = whatsappNumber;
+            document.getElementById('settingAddressInput').value = storeAddress;
+            document.getElementById('pricePCInput').value = servicePrices.pc;
+            document.getElementById('pricePS5Input').value = servicePrices.ps5;
+            document.getElementById('priceVIPInput').value = servicePrices.vip;
+            document.getElementById('priceTableInput').value = servicePrices.table;
+            document.getElementById('settingPinInput').value = '';
+            renderAdmin();
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            const tabs = ['bookings', 'orders', 'settings'];
+            tabs.forEach(t => {
+                document.getElementById('admin' + t.charAt(0).toUpperCase() + t.slice(1) + 'Content').classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition ' +
+                    (t === tab ? 'bg-sky-500 text-white' : 'bg-white/5 text-slate-300');
+            });
+        }
+
+        function renderAdmin() {
+            const bBox = document.getElementById('adminBookingsContent');
+            if (bookings.length === 0) {
+                bBox.innerHTML = '<p class="text-center text-slate-400 text-sm py-8">لا توجد حجوزات مسجلة بعد.</p>';
+            } else {
+                bBox.innerHTML = bookings.map(b => {
+                    const isConfirmed = b.status === 'مؤكد';
+                    const statusClass = isConfirmed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300';
+                    const statusText = b.status || 'قيد الانتظار';
+                    const totalLabel = (b.tableNumber && Number(b.total) === 0) ? 'مجاناً' : formatIQD(b.total);
+                    return `
+                    <div class="p-4 rounded-2xl bg-metro-card border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-sm text-sky-400">${b.service} — ${b.name}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusClass}">${statusText}</span>
+                            </div>
+                            <div class="text-xs text-slate-400">هاتف: ${b.phone} | التاريخ: ${b.date || 'اليوم'} | وقت: ${b.time}</div>
+                            <div class="text-xs text-slate-400">المدة: ${b.hours} ساعة ${b.notes ? '| ملاحظات: ' + b.notes : ''}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-black text-sm text-white ml-1">${totalLabel}</span>
+                            <button onclick="toggleBookingStatus(${b.id})" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">${isConfirmed ? 'تعليق' : 'تأكيد'}</button>
+                            <button onclick="deleteBooking(${b.id})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold">حذف</button>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            }
+
+            const oBox = document.getElementById('adminOrdersContent');
+            if (orders.length === 0) {
+                oBox.innerHTML = '<p class="text-center text-slate-400 text-sm py-8">لا توجد طلبات كافيتريا مسجلة بعد.</p>';
+            } else {
+                oBox.innerHTML = orders.map(o => `
+                    <div class="p-4 rounded-2xl bg-metro-card border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-sky-400">طاولة/جهاز: ${o.table}</span>
+                            <span class="text-xs text-slate-400">${o.date}</span>
+                        </div>
+                        <div class="text-xs text-slate-300">${o.items.map(i => `${i.name} × ${i.qty}`).join(' ، ')}</div>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/5">
+                            <span class="font-black text-sm text-white">${formatIQD(o.total)}</span>
+                            <button onclick="deleteOrder(${o.id})" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold">حذف</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleBookingStatus(id) {
+            const b = bookings.find(item => item.id === id);
+            if (!b) return;
+            b.status = b.status === 'مؤكد' ? 'قيد الانتظار' : 'مؤكد';
+            localStorage.setItem('metro_bookings_v2', JSON.stringify(bookings));
+            renderAdmin();
+        }
+
+        function deleteBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            localStorage.setItem('metro_bookings_v2', JSON.stringify(bookings));
+            renderAdmin();
+        }
+
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            localStorage.setItem('metro_orders_v2', JSON.stringify(orders));
+            renderAdmin();
+        }
+
+        function saveSettings() {
+            const val = document.getElementById('settingWhatsappInput').value.replace(/\D/g, '');
+            if (val.length < 8) { showToast('يرجى إدخال رقم واتساب صحيح'); return; }
+            whatsappNumber = val;
+            storeAddress = document.getElementById('settingAddressInput').value.trim() || DEFAULT_ADDRESS;
+            servicePrices = {
+                pc: Math.max(500, parseInt(document.getElementById('pricePCInput').value) || 2500),
+                ps5: Math.max(500, parseInt(document.getElementById('pricePS5Input').value) || 5000),
+                vip: Math.max(500, parseInt(document.getElementById('priceVIPInput').value) || 10000),
+                table: Math.max(0, parseInt(document.getElementById('priceTableInput').value) || 0)
+            };
+
+            const newPin = document.getElementById('settingPinInput').value.trim();
+            if (newPin.length >= 4) {
+                adminPin = newPin;
+                localStorage.setItem('metro_admin_pin', adminPin);
+            }
+            localStorage.setItem('metro_whatsapp', whatsappNumber);
+            localStorage.setItem('metro_address', storeAddress);
+            localStorage.setItem('metro_prices', JSON.stringify(servicePrices));
+            updatePriceDisplays();
+            showToast('تم حفظ الإعدادات والأسعار محلياً ✅');
+        }
+
+        // ==================== التشغيل عند التحميل ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('الكل');
+            initTableOptions();
+            updatePriceDisplays();
+            updateBadges();
+        });
+    </script>
+</body>
+</html>
